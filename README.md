@@ -3,6 +3,8 @@
 
 Application of MobileNetV2 Transfer Learning to White Blood Cell Classification and Model Explainability
 
+**Research Notebook:** [View the complete experimental workflow](./WBC_Classification_GitHub.ipynb)
+
 ## 1. Project Overview
 
 This self-directed learning project explores the application of deep learning to peripheral blood cell image classification.
@@ -39,6 +41,24 @@ Five normal white blood cell classes were included:
 | Total | 10,283 |
 
 A total of 39 images or image files were excluded during dataset cleaning.
+
+### Dataset Citation and License
+
+Acevedo, A., Merino, A., Alférez, S., Molina, Á., Boldú, L., & Rodellar, J. (2020).
+
+*A dataset for microscopic peripheral blood cell images for development of automatic recognition systems.*
+
+Mendeley Data, V1.
+
+- [Original Dataset](https://doi.org/10.17632/snkd93bnjr.1)
+- [Original Publication](https://doi.org/10.1016/j.dib.2020.105474)
+- [License: CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Selected dataset images have been resized, augmented, annotated, or combined with Grad-CAM heatmaps for research visualization.
+
+All original dataset images are credited to their respective authors.
+
+The dataset license is separate from the licensing of the project source code.
 
 ## 4. Methodology
 
