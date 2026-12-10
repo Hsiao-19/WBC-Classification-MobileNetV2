@@ -131,3 +131,7 @@ This project was conducted for educational and research purposes only. The model
 ## Project Status
 
 The initial computational experiments have been completed. Further improvements and extended analyses are planned.
+
+## Version Note
+
+This repository contains the initial implementation of the project (Steps 1–10). Subsequent extended analyses (Steps 11–12) are documented in the final research report and are not included in this repository.
