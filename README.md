@@ -3,7 +3,12 @@
 
 Application of MobileNetV2 Transfer Learning to White Blood Cell Classification and Model Explainability
 
-**Research Notebook:** [View the complete experimental workflow](./WBC_Classification_GitHub.ipynb)
+## Research Notebooks
+
+| Notebook | Description |
+|---|---|
+| [Original Research Notebook](./WBC_Classification_GitHub.ipynb) | Steps 1–10: Dataset preparation, transfer learning, model evaluation, misclassification analysis, and Grad-CAM visualization |
+| [Extended Research Notebook](./WBC_Extended_Analysis_GitHub.ipynb) | Steps 11–12: Confidence threshold analysis, comprehensive misclassification analysis, and supplementary visualization |
 
 ## 1. Project Overview
 
@@ -17,6 +22,7 @@ With a background in Medical Laboratory Science, this project aims to integrate 
 - Evaluate the effectiveness of two-stage transfer learning.
 - Analyze classification errors from a hematological perspective.
 - Explore model interpretability using Grad-CAM.
+- Investigate prediction reliability through confidence threshold analysis.
 - Investigate the potential of AI-assisted blood cell classification.
 
 ## 3. Dataset
@@ -40,7 +46,7 @@ Five normal white blood cell classes were included:
 | Testing | 1,543 |
 | Total | 10,283 |
 
-A total of 39 images or image files were excluded during dataset cleaning.
+A total of 39 files, including 21 non-image files and 18 duplicate images, were excluded during dataset cleaning.
 
 ### Dataset Citation and License
 
@@ -96,42 +102,120 @@ The final model was selected based on validation loss.
 
 Gradient-weighted Class Activation Mapping (Grad-CAM) was applied to visualize image regions associated with model predictions.
 
-The analysis included representative correctly classified images from all five white blood cell classes and selected misclassified images.
+The initial analysis included representative correctly classified images from all five white blood cell classes and selected misclassified images.
 
 Morphological observations were used to explore potential causes of classification errors.
 
-## 7. Research Limitations
+## 7. Extended Research Analysis
+
+The extended analysis was conducted using the original trained model without retraining or modifying its weights.
+
+### STEP 11 — Confidence Threshold Analysis
+
+Twelve candidate confidence thresholds were evaluated using the validation dataset.
+
+A confidence threshold of 97% was selected because it achieved the highest coverage among the evaluated thresholds with no remaining classification errors in the validation dataset.
+
+The selected threshold was subsequently applied to the existing test dataset without further adjustment.
+
+| Evaluation Metric | Validation Set | Test Set |
+|---|---:|---:|
+| Confidence Threshold | 97% | 97% |
+| Total Images | 1,542 | 1,543 |
+| Accepted Predictions | 1,457 | 1,453 |
+| Images Referred for Review | 85 | 90 |
+| Coverage | 94.49% | 94.17% |
+| Manual Review Rate | 5.51% | 5.83% |
+| Selective Accuracy | 100.00% | 99.79% |
+| Error Detection Rate | 100.00% | 87.50% |
+| Remaining Errors | 0 | 3 |
+
+Selective accuracy refers to classification accuracy among accepted predictions rather than the entire dataset.
+
+The threshold was selected for exploratory research purposes and does not represent a clinically validated decision threshold. Manual review was simulated rather than performed by clinical personnel.
+
+### STEP 12 — Comprehensive Misclassification Analysis
+
+All 24 misclassified test images were examined from a hematological morphology perspective.
+
+The analysis included:
+
+- Nuclear morphology
+- Cytoplasmic and granular morphology
+- Staining and image quality
+- Multiple-cell and background interference
+- Cellular structural alterations
+- Potential annotation review requirements
+- Unexplained classification errors
+
+Nuclear morphology and cytoplasmic or granular morphology were the most frequently identified potential factors.
+
+Thirteen images were identified as candidates for further annotation review. This does not establish that their original labels were incorrect.
+
+The three remaining high-confidence misclassifications identified in STEP 11 were further investigated using class-specific Grad-CAM visualizations based on pre-softmax logits.
+
+Potential model improvement strategies were proposed based on these exploratory findings.
+
+### Supplementary White Blood Cell Visualization
+
+Representative images of the five normal white blood cell classes were selected from the training dataset to illustrate their characteristic morphological features.
+
+## 8. Research Limitations
 
 - The model was trained and evaluated using images from a single public dataset.
 - External validation has not yet been performed.
 - Systematic hyperparameter optimization was not conducted.
 - Morphological observations were exploratory and were not independently validated by experts.
+- Potential misclassification factors do not establish causal relationships.
+- Model confidence scores have not been formally calibrated.
+- The confidence threshold was selected through exploratory validation analysis.
+- The manual review mechanism was simulated and has not been clinically evaluated.
 - The model is limited to the classification of five normal white blood cell types.
 
-## 8. Future Work
+## 9. Future Work
 
 - External image validation
 - Hyperparameter optimization
 - Baseline model comparison
-- Confidence threshold and model reliability analysis
-- Systematic classification of misclassification causes
+- Confidence calibration and uncertainty estimation
+- Clinically informed confidence threshold selection
+- Independent expert review of image annotations
 - Attention-based image classification
+- Further development of explainable AI methods
+- AI-assisted secondary review mechanisms
 - Mobile and edge-device deployment
 
-## 9. Reproducibility
+## 10. Reproducibility
 
 The experimental workflow was developed in Google Colab.
 
-Reproducing the experiments requires the original dataset, the appropriate Python environment, and configuration of the dataset and output paths.
+Reproducing the original experiments requires the original dataset, the appropriate Python environment, and configuration of the dataset and output paths.
 
-## 10. Disclaimer
+The extended analysis additionally requires the trained model and relevant experimental artifacts generated during the original research.
+
+Both notebooks retain their experimental outputs for research review. Local file paths may require modification before execution.
+
+## 11. Disclaimer
 
 This project was conducted for educational and research purposes only. The model has not been clinically validated and is not intended for clinical diagnosis.
 
 ## Project Status
 
-The initial computational experiments have been completed. Further improvements and extended analyses are planned.
+- [x] Dataset preparation and preprocessing
+- [x] Two-stage transfer learning
+- [x] Classification performance evaluation
+- [x] Initial misclassification and Grad-CAM analysis
+- [x] Confidence threshold analysis
+- [x] Comprehensive misclassification analysis
+- [x] High-confidence error investigation
+- [x] Supplementary white blood cell visualization
+
+The original computational experiments and extended analyses have been completed.
 
 ## Version Note
 
-This repository contains the initial implementation of the project (Steps 1–10). Subsequent extended analyses (Steps 11–12) are documented in the final research report and are not included in this repository.
+This repository contains both the original implementation (Steps 1–10) and the subsequent extended analyses (Steps 11–12).
+
+The extended research notebook is provided separately to preserve the original experimental workflow and research records.
+
+No model retraining or modification of the original trained model weights was performed during the extended analysis.
